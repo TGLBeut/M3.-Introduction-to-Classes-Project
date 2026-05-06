@@ -18,9 +18,6 @@
     <ClCompile Include="M3. Introduction to Classes Project.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="NumberArray.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NumberArray.h">

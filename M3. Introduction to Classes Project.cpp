@@ -6,76 +6,97 @@
 //This class will handle the creation, storage, retrieval, and analysis of numeric values while safeguarding all data and memory that is required to accomplish those tasks.
 
 #include <iostream>
-#include <random>
+#include <stdexcept>
 #include "NumberArray.h"
+
 using namespace std;
 
-int main() 
+int main()
 {
-    cout << "Test 1: Default constructor\n";
-    NumberArray a;
+    cout << "-- M6 NumberArray Template Test Program --\n\n";
+
+    cout << "Test 1: NumberArray<int>\n";
+
+    NumberArray<int> a(5);
+
+    for (int i = 0; i < a.getSize(); i++) {
+        a.setNumber(i, i * 10);
+    }
+
+    a = a;
     a.show();
-    cout << "Size: " << a.getSize() << endl << endl;
 
-    cout << "Test 2: Parameterized constructor (size 5)\n";
-    NumberArray b(5);
+    cout << "Min: " << a.getMin() << endl;
+    cout << "Max: " << a.getMax() << endl;
+    cout << "Average: " << a.getAverage() << endl;
+
+    cout << "\n-----------------------------\n";
+
+    cout << "Test 2: NumberArray<double>\n";
+
+    NumberArray<double> b(5);
+
+    b.setNumber(0, 1.5);
+    b.setNumber(1, 2.5);
+    b.setNumber(2, 3.5);
+    b.setNumber(3, 4.5);
+    b.setNumber(4, 5.5);
+
     b.show();
-    cout << endl;
 
-    cout << "Test 3: setNumber/getNumber valid index tests\n";
-    b.setNumber(0, 2.5);
-    b.setNumber(2, 7.7);
-    b.setNumber(4, 9.9);
+    cout << "Min: " << b.getMin() << endl;
+    cout << "Max: " << b.getMax() << endl;
+    cout << "Average: " << b.getAverage() << endl;
 
-    cout << "Values retrieved:\n";
-    cout << "Index 0: " << b.getNumber(0) << endl;
-    cout << "Index 2: " << b.getNumber(2) << endl;
-    cout << "Index 4: " << b.getNumber(4) << endl << endl;
+    cout << "\n-----------------------------\n";
 
-    cout << "Test 4: Out of bounds tests\n";
-    b.setNumber(-1, 100);
-    b.setNumber(5, 200);
+    cout << "Test 3: Copy Constructor\n";
 
-    cout << "getNumber(-1): " << b.getNumber(-1) << endl;
-    cout << "getNumber(5): " << b.getNumber(5) << endl;
-    cout << "Invalid value returned should be: " << NumberArray::INVALID_VALUE << endl << endl;
+    NumberArray<int> c = a;
 
-    cout << "Test 5: Statistical tests\n";
-    NumberArray c(5);
-    c.setNumber(0, 2.0);
-    c.setNumber(1, 4.0);
-    c.setNumber(2, 6.0);
-    c.setNumber(3, 8.0);
-    c.setNumber(4, 10.0);
     c.show();
 
-    cout << "Min: " << c.getMin() << endl;
-    cout << "Max: " << c.getMax() << endl;
-    cout << "Average: " << c.getAverage() << endl << endl;
+    cout << "Changing copy...\n";
+    c.setNumber(0, 999);
 
-    cout << "Test 6: Random values test\n";
-    NumberArray d(8);
+    cout << "Original:\n";
+    a.show();
 
-    random_device rd;
-    mt19937 gen(rd());
-    uniform_real_distribution<> dist(0.0, 100.0);
+    cout << "Copy:\n";
+    c.show();
 
-    for (int i = 0; i < d.getSize(); i++) {
-        d.setNumber(i, dist(gen));
-    }
+    cout << "\n-----------------------------\n";
+
+    cout << "Test 4: Assignment Operator\n";
+
+    NumberArray<int> d(3);
+    d = a;
 
     d.show();
-    cout << "Min: " << d.getMin() << endl;
-    cout << "Max: " << d.getMax() << endl;
-    cout << "Average: " << d.getAverage() << endl << endl;
 
-    cout << "Test 7: Destructor scope test\n";
-    {
-        NumberArray temp(3);
-        temp.show();
+    cout << "\n-----------------------------\n";
+
+    cout << "Test 5: Exception Handling\n";
+
+    try {
+        cout << "Attempting invalid setNumber...\n";
+        a.setNumber(10, 100);
+    }
+    catch (const out_of_range& e) {
+        cout << "Caught exception: " << e.what() << endl;
     }
 
-    cout << "End of program.\n";
+    try {
+        cout << "Attempting invalid getNumber...\n";
+        cout << a.getNumber(-1) << endl;
+    }
+    catch (const out_of_range& e) {
+        cout << "Caught exception: " << e.what() << endl;
+    }
+
+    cout << "\nProgram continues after exceptions.\n";
+
+    cout << "\n-- END OF THE TESTS --\n";
 
     return 0;
 }
